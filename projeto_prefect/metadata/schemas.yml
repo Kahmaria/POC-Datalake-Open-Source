@@ -1,0 +1,173 @@
+empresas:
+  delimiter: ";"
+  columns:
+    - name: cnpj_basico
+      type: string
+    - name: razao_social
+      type: string
+    - name: natureza_juridica
+      type: string
+    - name: qualificacao_responsavel
+      type: string
+    - name: capital_social
+      type: string
+    - name: porte_empresa
+      type: string
+    - name: ente_federativo_responsavel
+      type: string
+
+estabelecimentos:
+  delimiter: ";"
+  columns:
+    - name: cnpj_basico
+      type: string
+    - name: cnpj_ordem
+      type: string
+    - name: cnpj_dv
+      type: string
+    - name: identificador_matriz_filial
+      type: string
+    - name: nome_fantasia
+      type: string
+    - name: situacao_cadastral
+      type: string
+    - name: data_situacao_cadastral
+      type: string
+    - name: motivo_situacao_cadastral
+      type: string
+    - name: nome_cidade_exterior
+      type: string
+    - name: codigo_pais
+      type: string
+    - name: data_inicio_atividade
+      type: string
+    - name: cnae_fiscal_principal
+      type: string
+    - name: cnae_fiscal_secundaria
+      type: string
+    - name: tipo_logradouro
+      type: string
+    - name: logradouro
+      type: string
+    - name: numero
+      type: string
+    - name: complemento
+      type: string
+    - name: bairro
+      type: string
+    - name: cep
+      type: string
+    - name: uf
+      type: string
+    - name: codigo_municipio
+      type: string
+    - name: ddd_1
+      type: string
+    - name: telefone_1
+      type: string
+    - name: ddd_2
+      type: string
+    - name: telefone_2
+      type: string
+    - name: ddd_fax
+      type: string
+    - name: fax
+      type: string
+    - name: email
+      type: string
+    - name: situacao_especial
+      type: string
+    - name: data_situacao_especial
+      type: string
+
+simples:
+  delimiter: ";"
+  columns:
+    - name: cnpj_basico
+      type: string
+    - name: opcao_simples
+      type: string
+    - name: data_opcao_simples
+      type: string
+    - name: data_exclusao_simples
+      type: string
+    - name: opcao_mei
+      type: string
+    - name: data_opcao_mei
+      type: string
+    - name: data_exclusao_mei
+      type: string
+
+socios:
+  delimiter: ";"
+  columns:
+    - name: cnpj_basico
+      type: string
+    - name: identificador_socio
+      type: string
+    - name: nome_socio_razao_social
+      type: string
+    - name: cpf_cnpj_socio
+      type: string
+    - name: qualificacao_socio
+      type: string
+    - name: data_entrada_sociedade
+      type: string
+    - name: codigo_pais
+      type: string
+    - name: cpf_representante_legal
+      type: string
+    - name: nome_representante_legal
+      type: string
+    - name: qualificacao_representante_legal
+      type: string
+    - name: faixa_etaria
+      type: string
+
+paises:
+  delimiter: ";"
+  columns:
+    - name: codigo_pais
+      type: string
+    - name: nome_pais
+      type: string
+
+municipios:
+  delimiter: ";"
+  columns:
+    - name: codigo_municipio
+      type: string
+    - name: nome_municipio
+      type: string
+
+qualificacoes:
+  delimiter: ";"
+  columns:
+    - name: codigo_qualificacao
+      type: string
+    - name: descricao_qualificacao
+      type: string
+
+naturezas:
+  delimiter: ";"
+  columns:
+    - name: codigo_natureza_juridica
+      type: string
+    - name: descricao_natureza_juridica
+      type: string
+
+cnaes:
+  delimiter: ";"
+  columns:
+    - name: codigo_cnae
+      type: string
+    - name: descricao_cnae
+      type: string
+
+motivos:
+  delimiter: ";"
+  columns:
+    - name: codigo_motivo
+      type: string
+    - name: descricao_motivo
+      type: string

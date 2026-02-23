@@ -1,0 +1,36 @@
+with source as (
+        select * from {{ source('cnpj', 'estabelecimentos') }}
+  )
+
+  select
+    cast(cnpj_basico as varchar) as cnpj_basico,
+    cast(cnpj_ordem as varchar) as cnpj_ordem,
+    cast(cnpj_dv as varchar) as cnpj_dv,
+    cast(identificador_matriz_filial as integer) as identificador_matriz_filial,
+    cast(nome_fantasia as varchar) as nome_fantasia,
+    cast(situacao_cadastral as integer) as situacao_cadastral,
+    try_cast(date_parse(data_situacao_cadastral,'%Y%m%d') as date) as data_situacao_cadastral,
+    cast(motivo_situacao_cadastral as integer) as motivo_situacao_cadastral,
+    cast(nome_cidade_exterior as varchar) as nome_cidade_exterior,
+    cast(codigo_pais as integer) as codigo_pais,
+    try_cast(date_parse(data_inicio_atividade,'%Y%m%d') as date) as data_inicio_atividade,
+    cast(cnae_fiscal_principal as integer) as cnae_fiscal_principal,
+    cast(cnae_fiscal_secundaria as varchar) as cnae_fiscal_secundaria,
+    cast(tipo_logradouro as varchar) as tipo_logradouro,
+    cast(logradouro as varchar) as logradouro,
+    cast(numero as varchar) as numero,
+    cast(complemento as varchar) as complemento,
+    cast(bairro as varchar) as bairro,
+    cast(cep as varchar) as cep,
+    cast(uf as varchar) as uf,
+    cast(codigo_municipio as integer) as codigo_municipio,
+    cast(ddd_1 as varchar) as ddd_1,
+    cast(telefone_1 as varchar) as telefone_1,
+    cast(ddd_2 as varchar) as ddd_2,
+    cast(telefone_2 as varchar) as telefone_2,
+    cast(ddd_fax as varchar) as ddd_fax,
+    cast(fax as varchar) as fax,
+    cast(email as varchar) as email,
+    cast(situacao_especial as varchar) as situacao_especial
+    {# try_cast(date_parse(data_situacao_especial,'%Y%m%d') as date) as data_situacao_especial #}
+from source

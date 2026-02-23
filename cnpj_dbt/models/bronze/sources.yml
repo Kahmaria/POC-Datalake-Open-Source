@@ -1,0 +1,38 @@
+version: 2
+
+sources:
+  - name: cnpj
+    description: "Base de dados públicos de CNPJ provenientes da Receita Federal."
+    database: hive
+    schema: cnpj
+
+    tables:
+      - name: cnaes
+        description: "Tabela de CNAEs (Classificação Nacional de Atividades Econômicas)."
+
+      - name: empresas
+        description: "Tabela de empresas com dados cadastrais principais."
+
+      - name: estabelecimentos
+        description: "Tabela de estabelecimentos vinculados às empresas."
+
+      - name: motivos
+        description: "Tabela de motivos de situação cadastral."
+
+      - name: municipios
+        description: "Tabela de municípios."
+
+      - name: naturezas
+        description: "Tabela de naturezas jurídicas."
+
+      - name: paises
+        description: "Tabela de países."
+
+      - name: qualificacoes
+        description: "Tabela de qualificações de sócios."
+
+      - name: simples
+        description: "Tabela de enquadramento no Simples Nacional."
+
+      - name: socios
+        description: "Tabela de sócios das empresas."

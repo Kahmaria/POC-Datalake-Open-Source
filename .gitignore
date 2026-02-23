@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Virtual environment
+venv/
+.env
+*.env
+
+# Docker volumes / data directories
+docker/minio_data/
+docker/postgres_data/
+docker/config/*.json
+docker/config/*.properties
+docker/hadoop/*
+docker/hive/*
+tmp
+# Logs
+*.log
+
+# Prefect local files
+.prefect/
+
+dev/
+
+.vscode/

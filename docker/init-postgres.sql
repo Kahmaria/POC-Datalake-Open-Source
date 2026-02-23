@@ -1,0 +1,3 @@
+CREATE DATABASE prefect_db;
+CREATE DATABASE hive;
+CREATE DATABASE metastore;
