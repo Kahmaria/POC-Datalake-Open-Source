@@ -14,8 +14,8 @@ docker/minio_data/
 docker/postgres_data/
 docker/config/*.json
 docker/config/*.properties
-docker/hadoop/*
-docker/hive/*
+docker/hadoop/
+docker/hive/
 tmp
 # Logs
 *.log
