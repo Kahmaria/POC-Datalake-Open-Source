@@ -35,6 +35,7 @@ POC-Datalake-Open-Source/
 │  ├─ hadoop                # Biblioteca necessária para comunicação trino x hive (configurar manualmente)
 │  ├─ hive                  # Biblioteca necessária para comunicação trino x hive (configurar manualmente)
 │  ├─ jars
+│  ├─ minio_data            # Dados em parquet no bucket. Configurar manualmente ou rodar pipeline prefect para criação
 │  ├─ trino                 # Arquivos de configurção da comunicação trino x hive     
 │  ├─ docker-compose.yml
 │  ├─ Dockerfile
