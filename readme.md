@@ -75,7 +75,7 @@ pip install -r projeto_prefect/requirements.txt
 
 ## 🔹 Preparando scripts e pastas auxiliares
 
-O Hive depende do Postgres, então precisamos garantir que o script `wait-for-postgres.sh` e `init_pg_hba.sh` está no lugar certo:
+O Hive depende do Postgres, então precisamos garantir que os scripts `wait-for-postgres.sh` e `init_pg_hba.sh` estão no lugar certo:
 
 ```bash
 # Caminho esperado dentro do projeto:

@@ -33,7 +33,8 @@ COPY config/hive-site.xml ${HIVE_HOME}/conf/hive-site.xml
 COPY config/core-site.xml ${HIVE_HOME}/conf/core-site.xml
 
 COPY wait-for-postgres.sh /wait-for-postgres.sh
-RUN chmod +x /wait-for-postgres.sh
+RUN sed -i 's/\r$//' /wait-for-postgres.sh && \
+    chmod +x /wait-for-postgres.sh
 
 EXPOSE 9083
 
