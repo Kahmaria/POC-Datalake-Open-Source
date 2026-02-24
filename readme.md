@@ -86,7 +86,6 @@ docker/init_pg_hba.sh
 # Permissões de execução (Linux / Git Bash)
 chmod +x docker/wait-for-postgres.sh
 chmod +x docker/init_pg_hba.sh
-sed -i 's/\r$//' docker/wait-for-postgres.sh #Limpeza de caracteres em branco
 ```
 
 As pastas hadoop e hive devem ser incluídas manualmente no projeto para subir corretamente o container. 
