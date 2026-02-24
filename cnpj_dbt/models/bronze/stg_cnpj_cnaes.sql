@@ -1,11 +1,8 @@
 with source as (
         select * from {{ source('cnpj', 'cnaes') }}
-  ),
-  renamed as (
-      select
-          
-
-      from source
   )
-  select * from renamed
-    
+
+      select
+          cast(codigo_cnae as int) as id_cnae,
+          descricao_cnae
+      from source

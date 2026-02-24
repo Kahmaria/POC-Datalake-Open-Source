@@ -34,6 +34,9 @@ def spark_csv_to_parquet_with_schema(csv_paths: list[str], base: str) -> str:
         .csv(csv_paths)
     )
 
+     # 🔎 Adiciona coluna com caminho completo do arquivo
+    df = df.withColumn("source_file", input_file_name())
+
     output_path = f"s3a://{MINIO_BUCKET_RAW}/cnpj/{base}/"
 
     df = df.repartition(20)

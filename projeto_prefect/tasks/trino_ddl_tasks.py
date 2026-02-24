@@ -40,11 +40,18 @@ def create_raw_table(
     schema_path = BASE_DIR / "metadata" / "schemas.yml"
 
     columns = load_table_columns(schema_path, table_name)
+
+      # 🔎 Colunas técnicas da camada RAW
+    technical_columns = [
+        "source_file",
+    ]
+
+    all_columns = columns + technical_columns
     
     conn = get_trino_connection(schema=schema_name)
     cursor = conn.cursor()
 
-    cols_sql = ",\n    ".join([f"{c} VARCHAR" for c in columns])
+    cols_sql = ",\n    ".join([f"{c} VARCHAR" for c in all_columns])
 
     sql = f"""
     CREATE TABLE IF NOT EXISTS hive.{schema_name}.{table_name} (

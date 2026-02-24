@@ -32,5 +32,5 @@ with source as (
     cast(fax as varchar) as fax,
     cast(email as varchar) as email,
     cast(situacao_especial as varchar) as situacao_especial
-    {# try_cast(date_parse(data_situacao_especial,'%Y%m%d') as date) as data_situacao_especial #}
+    try_cast(date_parse(data_situacao_especial,'%Y%m%d') as date) as data_situacao_especial
 from source

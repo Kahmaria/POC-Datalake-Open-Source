@@ -46,10 +46,18 @@ def create_schema_and_table(arquivo):
 # if __name__ == "__main__":
 #   arquivos = ['cnaes','empresas','estabelecimentos','motivos','municipios','naturezas','paises','qualificacoes','simples','socios']
 #   for arquivo in arquivos:
-#     flow_cnpj("arquivo")
+#     flow_cnpj(arquivo)
 
 #Execução que chama o flow `create_schema_and_table` que cria as tabelas externas no trino
 # if __name__ == "__main__":
 #     arquivos = ['cnaes','empresas','estabelecimentos','motivos','municipios','naturezas','paises','qualificacoes','simples','socios']
 #     for arquivo in arquivos:
 #         create_schema_and_table(arquivo)
+
+
+# Execução que chama o flow `flow_cnpj` (Faz a ingestão dos dados no formato .parquet no bucket do MiniO e cria as tabelas externas trino)
+if __name__ == "__main__":
+  #arquivos = ['cnaes','empresas','estabelecimentos','motivos','municipios','naturezas','paises','qualificacoes','simples','socios']
+  arquivos = ['estabelecimentos']
+  for arquivo in arquivos:
+    flow_cnpj(arquivo)
