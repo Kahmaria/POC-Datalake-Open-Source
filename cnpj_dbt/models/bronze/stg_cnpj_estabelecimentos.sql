@@ -1,19 +1,35 @@
-with source as (
-        select * from {{ source('cnpj', 'estabelecimentos') }}
+{{
+  config(
+    materialized='table',
+    partitioned_by=['uf', 'situacao_cadastral']
   )
+}}
 
-  select
+{% set ufs = [
+  'AC','AL','AP','AM','BA','CE','DF','ES','GO','MA',
+  'MT','MS','MG','PA','PB','PR','PE','PI','RJ','RN',
+  'RS','RO','RR','SC','SP','SE','TO'
+] %}
+
+{% for uf_item in ufs %}
+
+select
     cast(cnpj_basico as varchar) as cnpj_basico,
     cast(cnpj_ordem as varchar) as cnpj_ordem,
     cast(cnpj_dv as varchar) as cnpj_dv,
     cast(identificador_matriz_filial as integer) as identificador_matriz_filial,
     cast(nome_fantasia as varchar) as nome_fantasia,
     cast(situacao_cadastral as integer) as situacao_cadastral,
-    try_cast(date_parse(data_situacao_cadastral,'%Y%m%d') as date) as data_situacao_cadastral,
+
+    case 
+      when length(data_situacao_cadastral) < 8 then null
+      else cast(date_parse(data_situacao_cadastral,'%Y%m%d') as date)
+    end as data_situacao_cadastral,
+
     cast(motivo_situacao_cadastral as integer) as motivo_situacao_cadastral,
     cast(nome_cidade_exterior as varchar) as nome_cidade_exterior,
     cast(codigo_pais as integer) as codigo_pais,
-    try_cast(date_parse(data_inicio_atividade,'%Y%m%d') as date) as data_inicio_atividade,
+    cast(date_parse(data_inicio_atividade,'%Y%m%d') as date) as data_inicio_atividade,
     cast(cnae_fiscal_principal as integer) as cnae_fiscal_principal,
     cast(cnae_fiscal_secundaria as varchar) as cnae_fiscal_secundaria,
     cast(tipo_logradouro as varchar) as tipo_logradouro,
@@ -31,6 +47,14 @@ with source as (
     cast(ddd_fax as varchar) as ddd_fax,
     cast(fax as varchar) as fax,
     cast(email as varchar) as email,
-    cast(situacao_especial as varchar) as situacao_especial
-    try_cast(date_parse(data_situacao_especial,'%Y%m%d') as date) as data_situacao_especial
-from source
+    cast(situacao_especial as varchar) as situacao_especial,
+    cast(date_parse(data_situacao_especial,'%Y%m%d') as date) as data_situacao_especial
+
+from {{ source('cnpj', 'estabelecimentos') }}
+where uf = '{{ uf_item }}'
+
+{% if not loop.last %}
+union all
+{% endif %}
+
+{% endfor %}
