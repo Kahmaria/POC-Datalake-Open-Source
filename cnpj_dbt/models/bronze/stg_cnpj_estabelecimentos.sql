@@ -1,18 +1,3 @@
-{{
-  config(
-    materialized='table',
-    partitioned_by=['uf', 'situacao_cadastral']
-  )
-}}
-
-{% set ufs = [
-  'AC','AL','AP','AM','BA','CE','DF','ES','GO','MA',
-  'MT','MS','MG','PA','PB','PR','PE','PI','RJ','RN',
-  'RS','RO','RR','SC','SP','SE','TO'
-] %}
-
-{% for uf_item in ufs %}
-
 select
     cast(cnpj_basico as varchar) as cnpj_basico,
     cast(cnpj_ordem as varchar) as cnpj_ordem,
@@ -38,7 +23,6 @@ select
     cast(complemento as varchar) as complemento,
     cast(bairro as varchar) as bairro,
     cast(cep as varchar) as cep,
-    cast(uf as varchar) as uf,
     cast(codigo_municipio as integer) as codigo_municipio,
     cast(ddd_1 as varchar) as ddd_1,
     cast(telefone_1 as varchar) as telefone_1,
@@ -48,13 +32,7 @@ select
     cast(fax as varchar) as fax,
     cast(email as varchar) as email,
     cast(situacao_especial as varchar) as situacao_especial,
-    cast(date_parse(data_situacao_especial,'%Y%m%d') as date) as data_situacao_especial
-
+    cast(date_parse(data_situacao_especial,'%Y%m%d') as date) as data_situacao_especial,
+    cast(uf as varchar) as uf
 from {{ source('cnpj', 'estabelecimentos') }}
-where uf = '{{ uf_item }}'
-
-{% if not loop.last %}
-union all
-{% endif %}
-
-{% endfor %}
+where uf = 'MG'

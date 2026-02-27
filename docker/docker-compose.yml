@@ -101,22 +101,6 @@ services:
     depends_on:
       - trino-coordinator
 
-  trino-worker-2:
-    image: trinodb/trino:438
-    container_name: trino-worker-2
-    volumes:
-      - ./trino/worker-2:/etc/trino
-    depends_on:
-      - trino-coordinator
-
-  trino-worker-3:
-    image: trinodb/trino:438
-    container_name: trino-worker-3
-    volumes:
-      - ./trino/worker-3:/etc/trino
-    depends_on:
-      - trino-coordinator
-
   prefect:
     build:
       context: ..
