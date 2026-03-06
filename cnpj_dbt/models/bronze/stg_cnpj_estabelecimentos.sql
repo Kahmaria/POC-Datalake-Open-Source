@@ -1,3 +1,13 @@
+{{ config(
+    materialized='incremental',
+    schema='bronze',
+    properties={
+        "format": "'PARQUET'",
+        "partitioned_by": "ARRAY['uf']"
+    }
+) }}
+
+
 select
     cast(cnpj_basico as varchar) as cnpj_basico,
     cast(cnpj_ordem as varchar) as cnpj_ordem,
@@ -35,4 +45,4 @@ select
     cast(date_parse(data_situacao_especial,'%Y%m%d') as date) as data_situacao_especial,
     cast(uf as varchar) as uf
 from {{ source('cnpj', 'estabelecimentos') }}
-where uf = 'MG'
+WHERE uf = '{{ var("uf", "DF") }}'
