@@ -1,5 +1,5 @@
 SELECT
-    cast(cnpj_basico as varchar) as cnpj_base,
+    cast(cnpj_basico as varchar) as cnpj_basico,
     cast(razao_social as varchar) as razao_social,
     cast(natureza_juridica as integer) as natureza_juridica,
     cast(qualificacao_responsavel as integer) as qualificacao_responsavel,

@@ -6,7 +6,7 @@
 with empresa as (
 
     select 
-    cnpj_base as cnpj_basico,
+    cnpj_basico,
 	razao_social,
 	natureza_juridica,
 	qualificacao_responsavel,
@@ -56,7 +56,13 @@ estabelecimento_dedup as (
 )
 
 select
-    empresa.*,
+    cnpj_basico,
+	empresa.razao_social,
+	empresa.natureza_juridica,
+	empresa.qualificacao_responsavel,
+	empresa.capital_social,
+	empresa.porte_empresa,
+	empresa.ente_federativo_responsavel,
     estabelecimento_dedup.situacao_cadastral,
     estabelecimento_dedup.data_inicio_atividade,
     estabelecimento_dedup.data_situacao_cadastral,
