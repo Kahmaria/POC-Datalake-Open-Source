@@ -1,21 +1,14 @@
-with source as (
-        select * from {{ source('cnpj', 'socios') }}
-  ),
-  renamed as (
-      select
-          {{ adapter.quote("cnpj_basico") }},
-        {{ adapter.quote("identificador_socio") }},
-        {{ adapter.quote("nome_socio_razao_social") }},
-        {{ adapter.quote("cpf_cnpj_socio") }},
-        {{ adapter.quote("qualificacao_socio") }},
-        {{ adapter.quote("data_entrada_sociedade") }},
-        {{ adapter.quote("codigo_pais") }},
-        {{ adapter.quote("cpf_representante_legal") }},
-        {{ adapter.quote("nome_representante_legal") }},
-        {{ adapter.quote("qualificacao_representante_legal") }},
-        {{ adapter.quote("faixa_etaria") }}
 
-      from source
-  )
-  select * from renamed
-    
+    SELECT
+      cnpj_basico,
+      identificador_socio,
+      nome_socio_razao_social as nome_razao_social_socio,
+      cpf_cnpj_socio,
+      cast(qualificacao_socio as int) as qualificacao_socio,
+      cast(date_parse(data_entrada_sociedade,'%Y%m%d') as date) as data_entrada_sociedade,
+      cast(codigo_pais as int) as id_pais,
+      cpf_representante_legal,
+      nome_representante_legal,
+      qualificacao_representante_legal,
+      faixa_etaria
+    FROM {{ source('cnpj', 'socios') }}

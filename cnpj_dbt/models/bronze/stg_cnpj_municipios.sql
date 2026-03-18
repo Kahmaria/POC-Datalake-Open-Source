@@ -1,12 +1,8 @@
-with source as (
-        select * from {{ source('cnpj', 'municipios') }}
-  ),
-  renamed as (
-      select
-          {{ adapter.quote("codigo_municipio") }},
-        {{ adapter.quote("nome_municipio") }}
 
-      from source
-  )
-  select * from renamed
+      select
+         CAST(codigo_municipio AS INT) AS id_municipio,
+         nome_municipio AS municipio
+
+      from {{ source('cnpj', 'municipios') }}
+  
     

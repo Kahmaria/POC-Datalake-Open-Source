@@ -1,12 +1,8 @@
-with source as (
-        select * from {{ source('cnpj', 'paises') }}
-  ),
-  renamed as (
-      select
-          {{ adapter.quote("codigo_pais") }},
-        {{ adapter.quote("nome_pais") }}
 
-      from source
-  )
-  select * from renamed
+      select
+         CAST(codigo_pais AS INT) AS id_pais,
+         nome_pais as pais
+
+      from {{ source('cnpj', 'paises') }}
+
     

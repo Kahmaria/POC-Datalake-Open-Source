@@ -1,12 +1,8 @@
-with source as (
-        select * from {{ source('cnpj', 'naturezas') }}
-  ),
-  renamed as (
-      select
-          {{ adapter.quote("codigo_natureza_juridica") }},
-        {{ adapter.quote("descricao_natureza_juridica") }}
 
-      from source
-  )
-  select * from renamed
+      select
+        CAST(codigo_natureza_juridica AS INT) AS id_natureza_juridica,
+        descricao_natureza_juridica AS natureza_juridica
+
+      from {{ source('cnpj', 'naturezas') }}
+
     

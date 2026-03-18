@@ -1,12 +1,7 @@
-with source as (
-        select * from {{ source('cnpj', 'qualificacoes') }}
-  ),
-  renamed as (
-      select
-          {{ adapter.quote("codigo_qualificacao") }},
-        {{ adapter.quote("descricao_qualificacao") }}
 
-      from source
-  )
-  select * from renamed
-    
+      select
+        CAST(codigo_qualificacao AS INT) AS id_qualificacao,
+        descricao_qualificacao AS qualificacao
+
+      from {{ source('cnpj', 'qualificacoes') }}
+
