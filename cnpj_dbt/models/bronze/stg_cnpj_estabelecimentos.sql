@@ -46,3 +46,4 @@ select
     cast(uf as varchar) as uf
 from {{ source('cnpj', 'estabelecimentos') }}
 WHERE uf = '{{ var("uf", "DF") }}'
+LIMIT 50000

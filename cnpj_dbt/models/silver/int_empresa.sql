@@ -1,8 +1,3 @@
-{{ config(
-    materialized='incremental',
-    on_schema_change='sync_all_columns'
-) }}
-
 with empresa as (
 
     select 
@@ -26,6 +21,7 @@ estabelecimento as (
         data_situacao_cadastral,
         data_inicio_atividade
     from {{ ref('stg_cnpj_estabelecimentos') }}
+
 
 ),
 

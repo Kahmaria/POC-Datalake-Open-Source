@@ -27,5 +27,5 @@ select
     year(e.data_inicio_atividade) as ano,
     month(e.data_inicio_atividade) as mes
 from est e
-left join qtd_est qe using (cnpj_basico)
-left join qtd_soc qs using (cnpj_basico)
+left join qtd_est qe on e.cnpj_basico = qe.cnpj_basico
+left join qtd_soc qs on e. cnpj_basico = qs.cnpj_basico

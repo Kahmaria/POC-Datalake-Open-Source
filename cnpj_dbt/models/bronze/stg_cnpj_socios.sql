@@ -12,3 +12,4 @@
       qualificacao_representante_legal,
       faixa_etaria
     FROM {{ source('cnpj', 'socios') }}
+    LIMIT 100000

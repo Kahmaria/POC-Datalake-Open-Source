@@ -1,3 +1,4 @@
+
 SELECT
     cast(cnpj_basico as varchar) as cnpj_basico,
     cast(razao_social as varchar) as razao_social,
@@ -7,3 +8,4 @@ SELECT
     cast(porte_empresa as integer) as porte_empresa,
     cast(ente_federativo_responsavel as varchar) as ente_federativo_responsavel
 from {{ source('cnpj', 'empresas') }}
+LIMIT 10000
