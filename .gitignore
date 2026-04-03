@@ -23,6 +23,4 @@ tmp
 # Prefect local files
 .prefect/
 
-dev/
-
 .vscode/
