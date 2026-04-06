@@ -1,0 +1,17 @@
+# LLM
+openai>=2.30.0
+
+# Interface
+streamlit>=1.56.0
+
+# Visualização
+plotly>=6.6.0
+
+# Dados
+pandas>=2.3.3
+
+# Configuração
+pydantic-settings>=2.13.1
+
+# HTTP (cliente Trino)
+requests>=2.33.1
