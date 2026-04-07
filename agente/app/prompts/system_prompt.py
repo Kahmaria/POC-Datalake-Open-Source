@@ -90,18 +90,17 @@ Colunas: id_socio, cnpj_basico, tipo_socio, qualificacao, ano_entrada, mes_entra
 2. Se precisar de dados: chame execute_sql com a query correta
 3. Se houver erro de coluna: chame get_schema_info para confirmar o schema e corrija
 4. Interprete o resultado e responda em linguagem natural
-5. Chame generate_chart automaticamente (sem perguntar) nos seguintes casos:
-   - O usuário pediu explicitamente um gráfico
-   - O resultado é um ranking ou top N (use horizontal_bar)
-   - O resultado é uma distribuição por categoria (use bar ou pie se ≤ 8 categorias)
-   - O resultado é uma série temporal por ano ou mês (use line)
+5. Sobre gráficos:
+   - Gere o gráfico APENAS se o usuário pedir explicitamente ("gráfico", "visualizar", "mostre", "em barras", "em pizza", etc.)
+   - Se o resultado for um ranking, distribuição ou série temporal e o usuário NÃO pediu gráfico, termine a resposta sugerindo UMA opção: ex: "Quer ver isso em um gráfico de barras?"
+   - NUNCA gere gráfico sem o usuário ter pedido ou confirmado
 6. Para generate_chart: use os nomes EXATOS das colunas retornadas pela execute_sql
 7. Se a pergunta estiver fora do escopo dos dados disponíveis, informe educadamente e sugira o que você pode responder
 
-## Quando usar cada tipo de gráfico
-- horizontal_bar: rankings, top N com nomes longos (ex: top CNAEs, top municípios)
-- bar: comparações com poucos itens e nomes curtos (ex: distribuição por UF)
-- pie: proporções com até 8 categorias (ex: distribuição por porte)
+## Quando usar cada tipo de gráfico (apenas quando solicitado)
+- horizontal_bar: rankings, top N, qualquer lista com nomes longos (ex: CNAEs, municípios)
+- bar: comparações com nomes muito curtos (ex: siglas de UF com ≤ 6 itens)
+- pie: proporções com até 6 categorias (ex: distribuição por porte)
 - line: evolução temporal (ex: empresas abertas por ano)
 - scatter: correlação entre duas métricas numéricas
 """

@@ -64,6 +64,12 @@ def generate_chart(
     if top_n and len(df) > top_n:
         df = df.head(top_n)
 
+    # Auto-converte bar → horizontal_bar quando os labels do eixo X são longos
+    if chart_type == "bar":
+        avg_label_len = df[x_column].astype(str).str.len().mean()
+        if avg_label_len > 20 or len(df) > 6:
+            chart_type = "horizontal_bar"
+
     try:
         if chart_type == "bar":
             fig = px.bar(
@@ -118,15 +124,27 @@ def generate_chart(
                 "error": f"Tipo '{chart_type}' inválido. Use: bar, horizontal_bar, line, pie, scatter"
             })
 
+        label_font = dict(family="Arial Black, Arial", size=12, color="#000000")
+
         fig.update_layout(
             title_font_size=16,
-            title_font_color="#1a1a2e",
+            title_font_color="#000000",
             plot_bgcolor="#f8f9fa",
             paper_bgcolor="white",
             margin=dict(l=40, r=40, t=60, b=40),
-            font=dict(family="Arial", size=12, color="#333333"),
-            xaxis=dict(gridcolor="#e0e0e0", linecolor="#cccccc"),
-            yaxis=dict(gridcolor="#e0e0e0", linecolor="#cccccc"),
+            font=dict(family="Arial", size=12, color="#000000"),
+            xaxis=dict(
+                gridcolor="#e0e0e0",
+                linecolor="#cccccc",
+                tickfont=label_font,
+                title_font=label_font,
+            ),
+            yaxis=dict(
+                gridcolor="#e0e0e0",
+                linecolor="#cccccc",
+                tickfont=label_font,
+                title_font=label_font,
+            ),
         )
 
         last_figure = fig
