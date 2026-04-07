@@ -107,8 +107,15 @@ def generate_chart(
                 df, names=x_column, values=y_column, title=title,
                 color_discrete_sequence=COLORS,
             )
-            fig.update_traces(textposition="inside", textinfo="percent+label",
-                              textfont_size=13)
+            fig.update_traces(
+                textposition="outside",
+                textinfo="percent+label",
+                textfont=dict(family="Arial Black, Arial", size=11, color="#000000"),
+            )
+            fig.update_layout(
+                showlegend=False,
+                margin=dict(l=80, r=80, t=60, b=80),
+            )
 
         elif chart_type == "scatter":
             fig = px.scatter(
