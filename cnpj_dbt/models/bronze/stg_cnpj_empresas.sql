@@ -8,4 +8,4 @@ SELECT
     cast(porte_empresa as integer) as porte_empresa,
     cast(ente_federativo_responsavel as varchar) as ente_federativo_responsavel
 from {{ source('cnpj', 'empresas') }}
-LIMIT 10000
+LIMIT 100000

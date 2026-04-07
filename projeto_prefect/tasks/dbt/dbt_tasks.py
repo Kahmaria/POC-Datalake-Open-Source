@@ -20,6 +20,7 @@ def dbt_build_task():
     command = [
         "dbt",
         "build",
+        "--full-refresh",
         "--project-dir",
         str(dbt_project_dir),
         "--profiles-dir",

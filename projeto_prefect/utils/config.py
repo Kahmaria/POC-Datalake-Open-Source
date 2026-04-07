@@ -11,7 +11,7 @@ MINIO_BUCKET_RAW = "raw"
 
 TRINO_HOST = "localhost"
 TRINO_PORT = 8080
-TRINO_USER = "prefect"
+TRINO_USER = "kah_dbt"
 TRINO_CATALOG = "hive"
 TRINO_SCHEMA = "raw"
 
